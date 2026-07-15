@@ -13,8 +13,8 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24">
-      <h1 className="text-4xl font-bold">Frontend with Next.js</h1>
+    <main className="flex min-h-screen flex-col items-center justify-center bg-black p-24">
+      <h1 className="text-4xl font-bold text-white">Playing with Docker</h1>
       <p className="mt-4 text-2xl text-blue-500">
         Message from Backend: {message || "Loading..."}
       </p>
