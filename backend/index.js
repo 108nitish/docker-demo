@@ -8,10 +8,11 @@ const port = 5000;
 app.use(cors());
 app.use(express.json());
 
-// Connect to local MongoDB
-mongoose.connect('mongodb://127.0.0.1:27017/docker-demo')
+// Connect to MongoDB
+const mongoURI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/docker-demo';
+mongoose.connect(mongoURI)
   .then(() => {
-    console.log("Connected to local MongoDB");
+    console.log("Connected to MongoDB");
   })
   .catch((err) => {
     console.error("MongoDB connection error:", err);
