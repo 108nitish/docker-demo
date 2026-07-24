@@ -5,6 +5,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+    restart: always
     depends_on:
       - backend
     networks:
@@ -14,7 +15,9 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    restart: always
     environment:
+      - NODE_ENV=production
       - MONGO_URI=mongodb://mongodb:27017/docker-demo
     depends_on:
       - mongodb
@@ -23,6 +26,7 @@ services:
 
   mongodb:
     image: mongo:latest
+    restart: always
     volumes:
       - mongo-data:/data/db
     networks:
@@ -30,6 +34,7 @@ services:
 
   nginx:
     image: nginx:alpine
+    restart: always
     ports:
       - "80:80"
     volumes:
